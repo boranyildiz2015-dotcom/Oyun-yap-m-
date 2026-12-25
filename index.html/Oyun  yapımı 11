@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boran FC 27</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial;text-align:center}
+h1{color:#ffcc00}
+select,button{padding:12px;margin:6px;border-radius:12px;border:2px solid #ffcc00;font-weight:bold}
+button{background:#ffcc00}
+#game{width:94%;max-width:520px;height:340px;background:#1a9a2a;margin:10px auto;position:relative;border:3px solid #fff;overflow:hidden}
+#ball{width:22px;height:22px;background:#fff;border-radius:50%;position:absolute;left:240px;top:160px}
+#player{width:34px;height:34px;background:#ffcc00;color:#000;border-radius:50%;position:absolute;left:100px;top:160px;display:flex;align-items:center;justify-content:center;font-weight:900}
+#enemy{width:34px;height:34px;background:red;border-radius:50%;position:absolute;left:380px;top:160px}
+</style>
+</head>
+<body>
+<h1>⚽ BORAN FC 27</h1>
+<p>🏟️ Boran Arena | Fenerbahçe de oyunda!</p>
+Takımın: <select id="takim"><option>Boran FC ⭐</option><option>Fenerbahçe 💛💙</option><option>Galatasaray</option><option>Beşiktaş</option></select><br>
+Rakip: <select id="rakip"><option>Galatasaray</option><option>Fenerbahçe</option><option>Beşiktaş</option><option>Real Madrid</option></select><br>
+<button onclick="basla()">▶️ MAÇA BAŞLA</button>
+<div id="score" style="font-size:20px;font-weight:bold">Boran FC 0 - 0 Rakip | 0'</div>
+<div id="game"><div id="player">B</div><div id="enemy">R</div><div id="ball"></div></div>
+<button onclick="sut()">⚽ ŞUT</button>
+<button onclick="pas()">➡️ PAS</button>
+<p id="mesaj">Haydi Boran!</p>
+<script>
+let bx=240,by=160,skorB=0,skorR=0,dk=0;
+let game=document.getElementById('game');
+game.addEventListener('touchmove',hareket); game.addEventListener('mousemove',hareket);
+function hareket(e){let r=game.getBoundingClientRect();let x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;let y=(e.touches?e.touches[0].clientY:e.clientY)-r.top;document.getElementById('player').style.left=x+'px';document.getElementById('player').style.top=y+'px';if(Math.abs(x-bx)<28&&Math.abs(y-by)<28){bx=x+28;by=y;document.getElementById('ball').style.left=bx+'px';document.getElementById('ball').style.top=by+'px';}}
+function sut(){bx+=180;if(by>110&&by<230){skorB++;document.getElementById('mesaj').innerText='GOOOOL! '+document.getElementById('takim').value+' ATTI! 🔥';}else document.getElementById('mesaj').innerText='Az kalsın!';guncelle();bx=240;by=160;setTimeout(()=>{document.getElementById('ball').style.left=bx+'px';document.getElementById('ball').style.top=by+'px';},300);}
+function pas(){bx+=70;document.getElementById('ball').style.left=bx+'px';}
+function basla(){skorB=0;skorR=0;dk=0;guncelle();document.getElementById('mesaj').innerText='Maç başladı!';}
+function guncelle(){dk+=10;if(dk>90)dk=90;document.getElementById('score').innerText=document.getElementById('takim').value+' '+skorB+' - '+skorR+' '+document.getElementById('rakip').value+' | '+dk+"'";if(dk==90&&skorB>skorR)document.getElementById('mesaj').innerText='🏆 ŞAMPİYON!';}
+</script>
+</body>
+</html>
